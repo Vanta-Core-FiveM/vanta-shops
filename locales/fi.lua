@@ -1,11 +1,11 @@
 local Translations = {
     info = {
-        open_shop = '[E] Kauppa',
+        open_shop = 'Kauppa',
         deliver_e = '~g~E~w~ - Toimita Tuotteet',
         deliver = 'Toimita Tuotteet',
     },
     error = {
-        missing_license = 'Puuttuva %s lisenssi tiettyihin tuotteisiin',
+        missing_license = 'Puuttuva %{value} lisenssi tiettyihin tuotteisiin',
         no_deposit = '$%{value} Talletus vaaditaan',
         cancelled = 'Peruutettu',
         vehicle_not_correct = 'Tämä ei ole kaupallinen ajoneuvo!',
@@ -35,7 +35,7 @@ local Translations = {
     },
 }
 
-if GetConvar('qb_locale', 'en') == 'fi' then
+if GetConvar('vanta_locale', GetConvar('qb_locale', 'en')) == 'fi' then
     Lang = Locale:new({
         phrases = Translations,
         warnOnMissing = true,

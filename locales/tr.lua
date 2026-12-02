@@ -1,11 +1,11 @@
 local Translations = {
     info = {
-        open_shop = '[E] Mağaza',
+        open_shop = 'Mağaza',
         deliver_e = '~g~E~w~ - Ürünleri Teslim Et',
         deliver = 'Ürünleri Teslim Et',
     },
     error = {
-        missing_license = 'Belirli ürünler için %s lisansı eksik',
+        missing_license = 'Belirli ürünler için %{value} lisansı eksik',
         no_deposit = '$%{value} Depozito Gerekli',
         cancelled = 'İptal Edildi',
         vehicle_not_correct = 'Bu ticari bir araç değil!',
@@ -35,7 +35,7 @@ local Translations = {
     },
 }
 
-if GetConvar('qb_locale', 'en') == 'tr' then
+if GetConvar('vanta_locale', GetConvar('qb_locale', 'en')) == 'tr' then
     Lang = Locale:new({
         phrases = Translations,
         warnOnMissing = true,

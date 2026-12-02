@@ -1,11 +1,11 @@
 local Translations = {
     info = {
-        open_shop = '[E] Winkel',
+        open_shop = 'Winkel',
         deliver_e = '~g~E~w~ - Producten leveren',
         deliver = 'Producten leveren',
     },
     error = {
-        missing_license = 'Licentie %s ontbreekt voor bepaalde producten',
+        missing_license = 'Licentie %{value} ontbreekt voor bepaalde producten',
         no_deposit = '$%{value} Storting vereist',
         cancelled = 'Geannuleerd',
         vehicle_not_correct = 'Dit is geen commercieel voertuig!',
@@ -35,7 +35,7 @@ local Translations = {
     },
 }
 
-if GetConvar('qb_locale', 'en') == 'nl' then
+if GetConvar('vanta_locale', GetConvar('qb_locale', 'en')) == 'nl' then
     Lang = Locale:new({
         phrases = Translations,
         warnOnMissing = true,

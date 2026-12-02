@@ -1,27 +1,36 @@
 fx_version 'cerulean'
 game 'gta5'
 lua54 'yes'
-author 'Kakarot'
-description 'Allows players to purchase items from various shops around the map'
-version '1.5.0'
+name 'vanta-shops'
+author 'Vanta Core (based on qb-shops by Kakarot)'
+description 'Shops for Vanta Core on top of vanta-inventory: prices, stock, licences and jobs are checked by the server'
+version '2.0.0'
+repository 'https://github.com/Vanta-Core-FiveM/vanta-shops'
+
+-- Resources that look for qb-shops (vanta-truckerjob's restock, qb-inventory's stock event) keep working.
+provide 'qb-shops'
 
 shared_scripts {
-    '@PolyZone/client.lua',
-    '@PolyZone/BoxZone.lua',
-    '@PolyZone/EntityZone.lua',
-    '@PolyZone/CircleZone.lua',
-    '@PolyZone/ComboZone.lua',
-    '@qb-core/shared/locale.lua',
-    'locale/en.lua',
-    'locale/*.lua',
-    'config.lua'
+    '@vanta-core/shared/locale.lua',
+    'locales/en.lua',
+    'locales/*.lua',
+    'config.lua',
 }
 
+-- The shops, prices and stock: server only
+server_scripts {
+    'server/config.lua',
+    'server/main.lua',
+}
+
+-- No PolyZone: lib/ has the target/[E] prompts
 client_scripts {
+    'lib/client.lua',
+    'lib/spots.lua',
     'client/main.lua',
-    'client/deliveries.lua',
 }
 
-server_script 'server/main.lua'
-
-file 'json/shops-inventory.json'
+dependencies {
+    'vanta-core',
+    'vanta-inventory',
+}

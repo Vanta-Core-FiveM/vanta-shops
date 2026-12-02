@@ -1,11 +1,11 @@
 local Translations = {
     info = {
-        open_shop = '[E] Furushgah',
+        open_shop = 'Furushgah',
         deliver_e = '~g~E~w~ - Tohfeh Kardan Mahsulat',
         deliver = 'Tohfeh Kardan Mahsulat',
     },
     error = {
-        missing_license = 'Kamyabi dar Dashtan Mojavez %s baraye mahsulat makhsoos',
+        missing_license = 'Kamyabi dar Dashtan Mojavez %{value} baraye mahsulat makhsoos',
         no_deposit = '$%{value} Zaroori Ast',
         cancelled = 'Laghv Shod',
         vehicle_not_correct = 'In yak vasileye tijari nist!',
@@ -35,7 +35,7 @@ local Translations = {
     },
 }
 
-if GetConvar('qb_locale', 'en') == 'fa' then
+if GetConvar('vanta_locale', GetConvar('qb_locale', 'en')) == 'fa' then
     Lang = Locale:new({
         phrases = Translations,
         warnOnMissing = true,
